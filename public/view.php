@@ -24,29 +24,23 @@ $labels = [
     "email" => "Email",
 ];
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Student Details</title>
-</head>
-<body>
-    <h1>Student Details</h1>
-    <p><a href="students.php">Back to all students</a></p>
-
-    <?php if ($student === null): ?>
-        <p>Student not found.</p>
-    <?php else: ?>
-        <p><a href="edit.php?id=<?= $id ?>">Edit student</a></p>
-        <table border="1" cellpadding="6">
+<?php
+$pageTitle = "Student details";
+require __DIR__ . "/../src/header.php";
+?>
+<?php if ($student === null): ?>
+    <p class="error">Student not found. Choose one from All students.</p>
+<?php else: ?>
+    <p><a class="button" href="edit.php?id=<?= $id ?>">Edit student</a></p>
+    <div class="panel">
+        <table>
             <?php foreach ($labels as $field => $label): ?>
                 <tr>
                     <th><?= e($label) ?></th>
-                    <!-- ?? "" shows a blank if there is no email -->
                     <td><?= e($student[$field] ?? "") ?></td>
                 </tr>
             <?php endforeach; ?>
         </table>
-    <?php endif; ?>
-</body>
-</html>
+    </div>
+<?php endif; ?>
+<?php require __DIR__ . "/../src/footer.php"; ?>

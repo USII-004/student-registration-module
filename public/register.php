@@ -37,29 +37,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Register Student</title>
-</head>
-<body>
-    <h1>Register Student</h1>
+<?php
+$pageTitle = "Register a student";
+require __DIR__ . "/../src/header.php";
+?>
+<?php if (isset($_GET["success"])): ?>
+    <p class="success">Student registered successfully.</p>
+<?php endif; ?>
 
-    <?php if (isset($_GET["success"])): ?>
-        <p style="color: green;">Student registered successfully.</p>
-    <?php endif; ?>
+<?php foreach ($errors as $error): ?>
+    <p class="error"><?= e($error) ?></p>
+<?php endforeach; ?>
 
-    <!-- Show any validation errors -->
-    <?php foreach ($errors as $error): ?>
-        <p style="color: red;"><?= e($error) ?></p>
-    <?php endforeach; ?>
-
-        <?php
-    // Settings for the shared form
+<div class="panel">
+    <?php
     $action = "register.php";
-    $buttonText = "Register";
+    $buttonText = "Register student";
     require __DIR__ . "/../src/student_form.php";
     ?>
-</body>
-</html>
+</div>
+<?php require __DIR__ . "/../src/footer.php"; ?>

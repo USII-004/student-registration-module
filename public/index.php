@@ -1,19 +1,10 @@
 <?php
-$title = "Student Registration Module";
+$pageTitle = "Student Registration";
+require __DIR__ . "/../src/header.php";
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title><?php echo $title; ?></title>
-</head>
-<body>
-    <!-- this shows the title of the page -->
-    <h1><?php echo $title; ?></h1>
-
-    <!-- A welcome message to users -->
-    <p>Welcome! The project is set up correctly.</p>
-    <p><a href="register.php">Register a student</a></p>
-    <p><a href="students.php">View all students</a></p>
-</body>
-</html>
+<div class="panel">
+    <p>Register students and keep their details up to date.</p>
+    <a class="button" href="register.php">Register a student</a>
+    <a href="students.php">View all students</a>
+</div>
+<?php require __DIR__ . "/../src/footer.php"; ?>

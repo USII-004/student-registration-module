@@ -51,25 +51,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Student</title>
-</head>
-<body>
-    <h1>Edit Student</h1>
-    <p><a href="view.php?id=<?= $id ?>">Cancel</a></p>
+<?php
+$pageTitle = "Edit student";
+require __DIR__ . "/../src/header.php";
+?>
+<p><a href="view.php?id=<?= $id ?>">Cancel</a></p>
 
-    <?php foreach ($errors as $error): ?>
-        <p style="color: red;"><?= e($error) ?></p>
-    <?php endforeach; ?>
+<?php foreach ($errors as $error): ?>
+    <p class="error"><?= e($error) ?></p>
+<?php endforeach; ?>
 
+<div class="panel">
     <?php
-    // Settings for the shared form
     $action = "edit.php?id=$id";
     $buttonText = "Save changes";
     require __DIR__ . "/../src/student_form.php";
     ?>
-</body>
-</html>
+</div>
+<?php require __DIR__ . "/../src/footer.php"; ?>
