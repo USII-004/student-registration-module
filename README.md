@@ -49,6 +49,18 @@ If you see "could not find driver", enable `extension=pdo_sqlite` in `php.ini`.
 - `tests/`: automated tests
 - `database/`: SQL that creates the database
 
+## Assumptions
+- The system is used by one school, mainly by a staff member registering students.
+- It runs locally on XAMPP, so no login or user roles are included.
+- Each student has one admission number, which is unique across the whole school.
+- Staff type the admission number; the system does not generate it.
+- An admission number can be corrected later, as long as no other student has it.
+- Admission number, first name, last name, date of birth, gender and class are mandatory. Email is optional.
+- Gender is chosen from two options on the form: Female or Male.
+- Class is typed as text (for example, JSS1), not chosen from a fixed list.
+- Two students may share a name or email address.
+- Deleting students is not required by the assignment, so it is not included.
+
 ## Known limitations
 - For local learning use only; there is no login.
 - The server does not yet check date or email formats, gender choices or text lengths.
