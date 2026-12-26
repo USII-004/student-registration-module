@@ -68,3 +68,28 @@ function getStudentById(PDO $pdo, int $id): ?array
 
     return $student ?: null;
 }
+
+// Saves changes to an existing student
+function updateStudent(PDO $pdo, int $id, array $student): void
+{
+    // WHERE id = :id makes sure only this one student is changed
+    $sql = "UPDATE students SET
+                admission_number = :admission_number,
+                first_name = :first_name,
+                last_name = :last_name,
+                date_of_birth = :date_of_birth,
+                gender = :gender,
+                class_name = :class_name,
+                email = :email
+            WHERE id = :id";
+
+    // Email is optional, so store NULL if it was left empty
+    if ($student["email"] === "") {
+        $student["email"] = null;
+    }
+
+    $student["id"] = $id;
+
+    $statement = $pdo->prepare($sql);
+    $statement->execute($student);
+}

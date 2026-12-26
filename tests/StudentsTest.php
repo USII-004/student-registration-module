@@ -84,5 +84,18 @@ class StudentsTest extends TestCase
     {
         $this->assertNull(getStudentById($this->pdo, 999));
     }
-    
+      public function testStudentDetailsCanBeUpdated(): void
+    {
+        registerStudent($this->pdo, $this->student("ADM001"));
+
+        // Change the class, then save
+        $changed = $this->student("ADM001");
+        $changed["class_name"] = "JSS2";
+        updateStudent($this->pdo, 1, $changed);
+
+        $saved = getStudentById($this->pdo, 1);
+
+        $this->assertSame("JSS2", $saved["class_name"]);
+        $this->assertSame("ADM001", $saved["admission_number"]);
+    }  
 }

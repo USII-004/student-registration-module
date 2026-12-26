@@ -37,6 +37,7 @@ $labels = [
     <?php if ($student === null): ?>
         <p>Student not found.</p>
     <?php else: ?>
+        <p><a href="edit.php?id=<?= $id ?>">Edit student</a></p>
         <table border="1" cellpadding="6">
             <?php foreach ($labels as $field => $label): ?>
                 <tr>
