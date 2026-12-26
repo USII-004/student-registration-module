@@ -43,3 +43,15 @@ function registerStudent(PDO $pdo, array $student): void
         throw $e;
     }
 }
+
+// Returns every student, sorted by last name and then first name
+function getAllStudents(PDO $pdo): array
+{
+    // query() is fine here because the SQL contains no user input
+    $statement = $pdo->query(
+        "SELECT * FROM students ORDER BY last_name, first_name"
+    );
+
+    // fetchAll() returns all matching rows as an array
+    return $statement->fetchAll(PDO::FETCH_ASSOC);
+}

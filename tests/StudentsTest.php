@@ -56,4 +56,19 @@ class StudentsTest extends TestCase
         $this->expectException(DomainException::class);
         registerStudent($this->pdo, $this->student("ADM001"));
     }
+  
+      public function testAllStudentsAreListedByLastName(): void
+    {
+        registerStudent($this->pdo, $this->student("ADM001")); // last name Obi
+
+        $second = $this->student("ADM002");
+        $second["last_name"] = "Ade"; // should be listed before Obi
+        registerStudent($this->pdo, $second);
+
+        $students = getAllStudents($this->pdo);
+
+        $this->assertCount(2, $students);
+        $this->assertSame("Ade", $students[0]["last_name"]);
+    }
+    
 }

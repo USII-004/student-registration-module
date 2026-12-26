@@ -14,5 +14,6 @@ $title = "Student Registration Module";
     <!-- A welcome message to users -->
     <p>Welcome! The project is set up correctly.</p>
     <p><a href="register.php">Register a student</a></p>
+    <p><a href="students.php">View all students</a></p>
 </body>
 </html>

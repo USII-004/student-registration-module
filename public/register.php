@@ -2,6 +2,7 @@
 require __DIR__ . "/../src/db.php";
 require __DIR__ . "/../src/validation.php";
 require __DIR__ . "/../src/students.php";
+require __DIR__ . "/../src/helpers.php";
 
 $fields = ["admission_number", "first_name", "last_name",
     "date_of_birth", "gender", "class_name", "email"];
@@ -34,11 +35,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     }
 }
 
-// Makes text safe to display, so typed code cannot run in the page
-function e(string $text): string
-{
-    return htmlspecialchars($text, ENT_QUOTES, "UTF-8");
-}
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
