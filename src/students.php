@@ -1,14 +1,19 @@
 <?php
 
-// Checks whether a student already has this admission number
-function admissionNumberExists(PDO $pdo, string $admissionNumber): bool
+// Checks whether an admission number is taken.
+// $ignoreId skips one student, so their own number doesn't count.
+// Real IDs start at 1, so the default of 0 skips nobody.
+function admissionNumberExists(PDO $pdo, string $admissionNumber, int $ignoreId = 0): bool
 {
     $statement = $pdo->prepare(
-        "SELECT COUNT(*) FROM students WHERE admission_number = :admission_number"
+        "SELECT COUNT(*) FROM students
+         WHERE admission_number = :admission_number AND id != :id"
     );
-    $statement->execute(["admission_number" => $admissionNumber]);
+    $statement->execute([
+        "admission_number" => $admissionNumber,
+        "id" => $ignoreId,
+    ]);
 
-    // COUNT(*) gives the number of matching students
     return $statement->fetchColumn() > 0;
 }
 
@@ -90,6 +95,17 @@ function updateStudent(PDO $pdo, int $id, array $student): void
 
     $student["id"] = $id;
 
-    $statement = $pdo->prepare($sql);
-    $statement->execute($student);
+        try {
+        $statement = $pdo->prepare($sql);
+        $statement->execute($student);
+    } catch (PDOException $e) {
+        // 23000 means a database rule was broken
+        if ($e->getCode() === "23000"
+            && admissionNumberExists($pdo, $student["admission_number"], $id)) {
+            throw new DomainException("This admission number is already registered.");
+        }
+
+        // A different problem, so pass the original error on
+        throw $e;
+    }
 }

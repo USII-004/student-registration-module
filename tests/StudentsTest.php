@@ -97,5 +97,27 @@ class StudentsTest extends TestCase
 
         $this->assertSame("JSS2", $saved["class_name"]);
         $this->assertSame("ADM001", $saved["admission_number"]);
+    }
+
+      public function testStudentCanKeepOwnAdmissionNumber(): void
+    {
+        registerStudent($this->pdo, $this->student("ADM001"));
+
+        // Change the name but keep the same admission number
+        $changed = $this->student("ADM001");
+        $changed["first_name"] = "Chioma";
+        updateStudent($this->pdo, 1, $changed);
+
+        $this->assertSame("Chioma", getStudentById($this->pdo, 1)["first_name"]);
+    }
+
+    public function testStudentCannotTakeAnotherAdmissionNumber(): void
+    {
+        registerStudent($this->pdo, $this->student("ADM001")); // ID 1
+        registerStudent($this->pdo, $this->student("ADM002")); // ID 2
+
+        // Student 2 tries to use student 1's number
+        $this->expectException(DomainException::class);
+        updateStudent($this->pdo, 2, $this->student("ADM001"));
     }  
 }

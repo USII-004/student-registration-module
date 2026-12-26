@@ -36,12 +36,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // The same rules as registration
     $errors = validateStudent($student);
 
+        // Save only if there are no validation errors
     if (empty($errors)) {
-        updateStudent($pdo, $id, $student);
+        try {
+            updateStudent($pdo, $id, $student);
 
-        // Go back to the details page
-        header("Location: view.php?id=$id");
-        exit;
+            // Go back to the details page
+            header("Location: view.php?id=$id");
+            exit;
+        } catch (DomainException $e) {
+            // Show the duplicate message above the form
+            $errors["admission_number"] = $e->getMessage();
+        }
     }
 }
 ?>
