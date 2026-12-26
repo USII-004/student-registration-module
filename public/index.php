@@ -8,10 +8,11 @@ $title = "Student Registration Module";
     <title><?php echo $title; ?></title>
 </head>
 <body>
-    // this shows the title of the page
+    <!-- this shows the title of the page -->
     <h1><?php echo $title; ?></h1>
 
-    // A welcome message to users
+    <!-- A welcome message to users -->
     <p>Welcome! The project is set up correctly.</p>
+    <p><a href="register.php">Register a student</a></p>
 </body>
 </html>
