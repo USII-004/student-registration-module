@@ -29,7 +29,10 @@ $students = getAllStudents(getConnection());
             <?php foreach ($students as $student): ?>
                 <tr>
                     <td><?= e($student["admission_number"]) ?></td>
-                    <td><?= e($student["first_name"] . " " . $student["last_name"]) ?></td>
+                                        <!-- The link passes this student's ID to view.php -->
+                    <td><a href="view.php?id=<?= (int) $student["id"] ?>">
+                        <?= e($student["first_name"] . " " . $student["last_name"]) ?>
+                    </a></td>
                     <td><?= e($student["class_name"]) ?></td>
                 </tr>
             <?php endforeach; ?>

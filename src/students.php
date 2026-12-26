@@ -55,3 +55,16 @@ function getAllStudents(PDO $pdo): array
     // fetchAll() returns all matching rows as an array
     return $statement->fetchAll(PDO::FETCH_ASSOC);
 }
+
+// Returns one student by ID, or null if there is no such student
+function getStudentById(PDO $pdo, int $id): ?array
+{
+    // The ID comes from the web address, so use a placeholder
+    $statement = $pdo->prepare("SELECT * FROM students WHERE id = :id");
+    $statement->execute(["id" => $id]);
+
+    // fetch() gives one row, or false if nothing matched
+    $student = $statement->fetch(PDO::FETCH_ASSOC);
+
+    return $student ?: null;
+}

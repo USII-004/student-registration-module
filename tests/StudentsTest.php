@@ -70,5 +70,19 @@ class StudentsTest extends TestCase
         $this->assertCount(2, $students);
         $this->assertSame("Ade", $students[0]["last_name"]);
     }
+      public function testStudentCanBeRetrievedById(): void
+    {
+        registerStudent($this->pdo, $this->student("ADM001"));
+
+        // The first record in an empty table gets ID 1
+        $student = getStudentById($this->pdo, 1);
+
+        $this->assertSame("ADM001", $student["admission_number"]);
+    }
+
+    public function testUnknownIdReturnsNull(): void
+    {
+        $this->assertNull(getStudentById($this->pdo, 999));
+    }
     
 }
