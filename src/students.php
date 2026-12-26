@@ -1,10 +1,21 @@
 <?php
 
+// Checks whether a student already has this admission number
+function admissionNumberExists(PDO $pdo, string $admissionNumber): bool
+{
+    $statement = $pdo->prepare(
+        "SELECT COUNT(*) FROM students WHERE admission_number = :admission_number"
+    );
+    $statement->execute(["admission_number" => $admissionNumber]);
+
+    // COUNT(*) gives the number of matching students
+    return $statement->fetchColumn() > 0;
+}
+
 // Saves one new student to the database
 function registerStudent(PDO $pdo, array $student): void
 {
-    // The :names are placeholders. Sending values separately from the SQL
-    // protects against an attack called SQL injection.
+    // Placeholders (:name) protect against SQL injection
     $sql = "INSERT INTO students
             (admission_number, first_name, last_name, date_of_birth,
              gender, class_name, email)
@@ -12,11 +23,23 @@ function registerStudent(PDO $pdo, array $student): void
             (:admission_number, :first_name, :last_name, :date_of_birth,
              :gender, :class_name, :email)";
 
-    // Email is optional, so store NULL (no value) if it was left empty
+    // Email is optional, so store NULL if it was left empty
     if ($student["email"] === "") {
         $student["email"] = null;
     }
 
-    $statement = $pdo->prepare($sql);
-    $statement->execute($student);
+    try {
+        $statement = $pdo->prepare($sql);
+        $statement->execute($student);
+    } catch (PDOException $e) {
+        // Code 23000 means a database rule was broken. Check whether
+        // the rule was the unique admission number.
+        if ($e->getCode() === "23000"
+            && admissionNumberExists($pdo, $student["admission_number"])) {
+            throw new DomainException("This admission number is already registered.");
+        }
+
+        // It was a different problem, so pass the original error on
+        throw $e;
+    }
 }

@@ -19,13 +19,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $errors = validateStudent($student);
 
-    // Save only if there are no errors
+        // Save only if there are no validation errors
     if (empty($errors)) {
-        registerStudent(getConnection(), $student);
+        try {
+            registerStudent(getConnection(), $student);
 
-        // Reload the page so that refreshing doesn't submit the form again
-        header("Location: register.php?success=1");
-        exit;
+            // Reload so that refreshing doesn't submit the form again
+            header("Location: register.php?success=1");
+            exit;
+        } catch (DomainException $e) {
+            // Show the duplicate message with the other form errors
+            $errors["admission_number"] = $e->getMessage();
+        }
     }
 }
 
